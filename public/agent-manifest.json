@@ -1,0 +1,40 @@
+{
+  "spec_version": "0.3",
+  "site_name": "MeshWeave — Open Agentic Web Studio",
+  "description": "Portable multi-agent research, trust-boundary inspection, and cross-site orchestration node conforming to Worldwide Agentic Web MVP 0.3.",
+  "runtime": "./runtime/agentic-runtime.js",
+  "default_router": {
+    "mode": "browser_hybrid",
+    "supports_byok": true,
+    "supported_providers": ["openai-compatible", "gemini", "chrome-nano", "deterministic-local"],
+    "default_model": "browser-deterministic-v1"
+  },
+  "peer_policy": {
+    "consent_required": true,
+    "allow_origins": [
+      "https://kbjexhibition-ui.github.io",
+      "https://worldwideagenticweb.org"
+    ],
+    "private_context_default": "deny",
+    "max_hop_depth": 3,
+    "max_invocations": 16,
+    "timeout_ms": 20000
+  },
+  "links": "./links.json",
+  "networks": [
+    {
+      "name": "meshweave_analyst",
+      "description": "Multi-agent research & web-action network with strict sly_data trust filtering and peer agent delegation.",
+      "front_man": "orchestrator_front",
+      "hocon": "./networks/meshweave_analyst.network.json",
+      "tags": ["open-agentic-web", "neuro-san", "privacy-boundary", "browser-runtime"]
+    },
+    {
+      "name": "peer_citation_verifier",
+      "description": "Lightweight peer agent network callable by external Open Agentic Web sites to verify claims and schema conformance.",
+      "front_man": "verifier_front",
+      "hocon": "./networks/peer_citation_verifier.network.json",
+      "tags": ["peer-callable", "verification", "cors-enabled"]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "name": "meshweave_analyst",
+    "description": "Portable Neuro SAN multi-agent network for Open Agentic Web MVP 0.3",
+    "spec_profile": "worldwide-agentic-web-mvp-0.3",
+    "author": "Beomjun Kim"
+  },
+  "llm_config": {
+    "model_name": "gpt-4o-mini",
+    "temperature": 0.2,
+    "hint_only": true
+  },
+  "commondefs": {
+    "private_context_policy": {
+      "default": "deny",
+      "allowed_downstream_keys": ["workspace_topic", "locale"],
+      "blocked_keys": ["api_key", "session_token", "user_email"]
+    }
+  },
+  "tools": [
+    {
+      "name": "orchestrator_front",
+      "function": {
+        "description": "Front entry agent that decomposes user goals, delegates to specialist agents, enforces sly_data trust boundaries, and composes final grounded answers.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "goal": { "type": "string", "description": "User request or research task" },
+            "include_peer_audit": { "type": "boolean", "description": "Whether to request cross-network peer verification" }
+          },
+          "required": ["goal"]
+        }
+      },
+      "instructions": "Understand the user's request, call domain_researcher to gather structured evidence, optionally invoke peer_verifier after explicit user consent, and synthesize via site_action_planner.",
+      "tools": ["domain_researcher", "trust_guard", "peer_verifier", "site_action_planner"],
+      "allow": {
+        "to_downstream": { "sly_data": ["workspace_topic", "locale"] },
+        "from_downstream": { "sly_data": ["verification_badge"] }
+      }
+    },
+    {
+      "name": "domain_researcher",
+      "function": {
+        "description": "Breaks down technical, product, or architecture prompts into structured findings and verifiable claims.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "topic": { "type": "string" }
+          },
+          "required": ["topic"]
+        }
+      },
+      "instructions": "Extract key architectural constraints, risks, and measurable metrics grounded in browser-local context.",
+      "tools": []
+    },
+    {
+      "name": "trust_guard",
+      "function": {
+        "description": "Audits outgoing payloads and private context (sly_data) to ensure credentials and blocked keys never cross origin or peer boundaries.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "payload_summary": { "type": "string" },
+            "target_origin": { "type": "string" }
+          },
+          "required": ["payload_summary", "target_origin"]
+        }
+      },
+      "instructions": "Verify deny-by-default sly_data filtering, strip API keys and session tokens, and emit a deterministic trust report.",
+      "tools": []
+    },
+    {
+      "name": "site_action_planner",
+      "function": {
+        "description": "Proposes typed local Site Actions (e.g., highlight_canvas_node, export_agent_report) with JSON Schema arguments for user-approved execution.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action_name": { "type": "string", "enum": ["pin_insight_card", "export_markdown_brief", "update_workspace_status"] },
+            "summary": { "type": "string" }
+          },
+          "required": ["action_name", "summary"]
+        }
+      },
+      "instructions": "Format validated local site actions clearly indicating effect classification (read vs write) before execution.",
+      "tools": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "name": "peer_citation_verifier",
+    "description": "Peer-callable agent network that audits claim verifiability and Open Agentic Web schema conformance inside the caller browser.",
+    "spec_profile": "worldwide-agentic-web-mvp-0.3"
+  },
+  "tools": [
+    {
+      "name": "verifier_front",
+      "function": {
+        "description": "Audits incoming claims without receiving caller private credentials and returns a structured verification badge.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "claims": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["claims"]
+        }
+      },
+      "instructions": "Score each claim for specificity and grounding, confirm zero private credentials received, and emit verification_badge.",
+      "tools": []
+    }
+  ]
+}

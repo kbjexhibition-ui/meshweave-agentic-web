@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "meshweave_analyst": {
+      "peer_verifier": "./peer_citation_verifier",
+      "remote_demo_peer": "https://kbjexhibition-ui.github.io/meshweave-agentic-web/peer_citation_verifier"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "MeshWeave Open Agentic Web Node",
+  "description": "Browser-native Neuro SAN multi-agent site with strict sly_data trust boundaries and peer verification.",
+  "url": "https://kbjexhibition-ui.github.io/meshweave-agentic-web/",
+  "version": "0.3.0",
+  "capabilities": {
+    "streaming": true,
+    "peerComposition": true,
+    "byokInference": true
+  },
+  "agentManifest": "./agent-manifest.json"
+}
